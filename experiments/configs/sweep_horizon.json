@@ -1,0 +1,11 @@
+{
+  "name": "sweep_horizon",
+  "description": "Analysis draft: planning horizon for all three planners.",
+  "fixed": {"duration": 10, "threads": 4, "steps_per_plan": 4, "init_noise": 0.1},
+  "grid": {
+    "task": ["Cartpole", "Acrobot", "Swimmer"],
+    "planner": ["sampling", "gradient", "ilqg"],
+    "horizon": [0.25, 0.5, 1.0, 2.0],
+    "seed": [0, 1, 2]
+  }
+}

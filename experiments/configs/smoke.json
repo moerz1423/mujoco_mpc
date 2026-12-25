@@ -1,0 +1,10 @@
+{
+  "name": "smoke",
+  "description": "Quick check: Cartpole, all three planners, 3 seeds, task defaults.",
+  "fixed": {"duration": 10, "threads": 4, "steps_per_plan": 4, "init_noise": 0.1},
+  "grid": {
+    "task": ["Cartpole"],
+    "planner": ["sampling", "gradient", "ilqg"],
+    "seed": [0, 1, 2]
+  }
+}

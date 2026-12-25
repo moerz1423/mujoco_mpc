@@ -1,0 +1,10 @@
+{
+  "name": "sweep_samples",
+  "description": "Analysis draft: number of samples for predictive sampling (max 128).",
+  "fixed": {"duration": 10, "threads": 4, "steps_per_plan": 4, "init_noise": 0.1, "planner": "sampling"},
+  "grid": {
+    "task": ["Cartpole", "Acrobot", "Swimmer"],
+    "samples": [4, 8, 16, 32, 64, 128],
+    "seed": [0, 1, 2]
+  }
+}

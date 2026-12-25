@@ -16,7 +16,10 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdint>
+#include <cstring>
 #include <mutex>
+#include <random>
 #include <shared_mutex>
 
 #include <absl/random/random.h>
@@ -66,6 +69,9 @@ void SamplingPlanner::Initialize(mjModel* model, const Task& task) {
   interpolation_ = GetNumberOrDefault(SplineInterpolation::kCubicSpline, model,
                                       "sampling_representation");
   sliding_plan_ = GetNumberOrDefault(0, model, "sampling_sliding_plan");
+
+  // optional fixed seed for reproducible experiments (negative: random)
+  seed_ = GetNumberOrDefault(-1, model, "sampling_seed");
 
   if (num_trajectory_ > kMaxTrajectory) {
     mju_error_i("Too many trajectories, %d is the maximum allowed.",
@@ -327,8 +333,23 @@ void SamplingPlanner::AddNoiseToPolicy(double start_time, int i) {
   // start timer
   auto noise_start = std::chrono::steady_clock::now();
 
-  // sampling token
-  absl::BitGen gen_;
+  // sampling token. With a fixed seed, the noise depends only on the seed,
+  // the planning time and the candidate index, so results do not depend on
+  // thread scheduling. (absl::BitGen salts its seed per process, so a plain
+  // std::mt19937_64 is used for the seeded case.)
+  std::mt19937_64 gen_ = [&]() {
+    if (seed_ < 0) {
+      absl::BitGen entropy;
+      return std::mt19937_64(absl::Uniform<std::uint64_t>(entropy));
+    }
+    std::uint64_t time_bits;
+    std::memcpy(&time_bits, &start_time, sizeof(time_bits));
+    std::seed_seq seq{static_cast<std::uint32_t>(seed_),
+                      static_cast<std::uint32_t>(time_bits),
+                      static_cast<std::uint32_t>(time_bits >> 32),
+                      static_cast<std::uint32_t>(i)};
+    return std::mt19937_64(seq);
+  }();
 
   // get standard deviation, fixed or mixture of noise_exploration[0,1]
   double std = noise_exploration[0];

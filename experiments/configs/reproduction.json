@@ -1,0 +1,10 @@
+{
+  "name": "reproduction",
+  "description": "Reproduction: three tasks x three planners with the task defaults, 5 seeds.",
+  "fixed": {"duration": 10, "threads": 4, "steps_per_plan": 4, "init_noise": 0.1},
+  "grid": {
+    "task": ["Cartpole", "Acrobot", "Swimmer"],
+    "planner": ["sampling", "gradient", "ilqg"],
+    "seed": [0, 1, 2, 3, 4]
+  }
+}

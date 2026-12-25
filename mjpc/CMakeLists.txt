@@ -229,6 +229,26 @@ target_compile_options(testspeed PUBLIC ${MJPC_COMPILE_OPTIONS})
 target_link_options(testspeed PRIVATE ${MJPC_LINK_OPTIONS})
 target_compile_definitions(testspeed PRIVATE MJSIMULATE_STATIC)
 
+# Headless planner benchmark for the A7 course project (see planner_benchmark.cc)
+add_executable(
+  planner_benchmark
+  planner_benchmark.cc
+)
+target_link_libraries(
+  planner_benchmark
+  absl::flags
+  absl::flags_parse
+  absl::random_random
+  absl::strings
+  libmjpc
+  mujoco::mujoco
+  threadpool
+  Threads::Threads
+)
+target_include_directories(planner_benchmark PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_compile_options(planner_benchmark PUBLIC ${MJPC_COMPILE_OPTIONS})
+target_link_options(planner_benchmark PRIVATE ${MJPC_LINK_OPTIONS})
+
 add_subdirectory(tasks)
 
 if(BUILD_TESTING AND MJPC_BUILD_TESTS)

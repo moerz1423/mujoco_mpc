@@ -159,6 +159,11 @@ mjpc::spline::SplineInterpolation interpolation_ =
   std::uint8_t sliding_plan_ = false;
 
   int num_trajectory_;
+
+  // Random seed for the sampling noise (numeric "sampling_seed"). A negative
+  // value (the default) keeps the original non-deterministic seeding.
+  int seed_ = -1;
+
   mutable std::shared_mutex mtx_;
 };
 

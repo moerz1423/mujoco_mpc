@@ -34,3 +34,6 @@ MJMODEL.TXT
 # Python
 python/dist/
 build-*/
+# Python environment of the experiment scripts
+experiments/.venv/
+__pycache__/
